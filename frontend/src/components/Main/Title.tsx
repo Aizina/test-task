@@ -1,11 +1,15 @@
-import styles from "./Title.module.css"
+// components/Main/Title.tsx
+import styles from "./Title.module.css";
+import { fetchDefaultUser } from "@/api/fetchUser";
 
-interface TitleProps {
-  userName: string
-}
+const Title = async () => {
+  const user = await fetchDefaultUser();
 
-const Title = ({ userName }: TitleProps) => (
-  <h1 className={styles.title}>Welcome Back, {userName}!</h1>
-)
+  return (
+    <h1 className={styles.title}>
+      Welcome Back, {user?.name ?? "Default User"}!
+    </h1>
+  );
+};
 
-export default Title
+export default Title;
